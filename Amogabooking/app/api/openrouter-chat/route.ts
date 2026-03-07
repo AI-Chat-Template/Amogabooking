@@ -19,7 +19,7 @@ export async function POST(req: Request) {
     }
 
     const result = streamText({
-      model: openrouter('anthropic/claude-3-5-haiku-20241022'),
+      model: openrouter('anthropic/claude-3.5-haiku'),
       system: FLIGHT_ASSISTANT_PROMPT,
       messages: await convertToModelMessages(messages),
       tools: flightBookingTools,
