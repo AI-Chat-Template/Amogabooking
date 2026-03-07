@@ -14,7 +14,7 @@ import {
   writeStreamClose,
   writeTurnEnd,
 } from './steps/writer';
-
+import { openrouter } from '@openrouter/ai-sdk-provider';
 /**
  * Multi-turn chat workflow.
  *
@@ -63,7 +63,7 @@ export async function chat(initialMessages: UIMessage[], requestReceivedAt: numb
   }
 
   const agent = new DurableAgent({
-    model: 'bedrock/claude-haiku-4-5-20251001-v1',
+    model: 'openrouter/claude-haiku-4-5',
     system: FLIGHT_ASSISTANT_PROMPT,
     tools: flightBookingTools,
   });
