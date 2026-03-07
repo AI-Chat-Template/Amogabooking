@@ -69,7 +69,7 @@ export async function chat(initialMessages: UIMessage[], requestReceivedAt: numb
   }
 
   const agent = new DurableAgent({
-    model: openrouter('anthropic/claude-3-5-haiku-20241022'),
+    model: () => Promise.resolve(openrouter('anthropic/claude-3-5-haiku-20241022')),
     system: FLIGHT_ASSISTANT_PROMPT,
     tools: flightBookingTools,
   });
