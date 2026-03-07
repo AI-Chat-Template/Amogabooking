@@ -14,7 +14,13 @@ import {
   writeStreamClose,
   writeTurnEnd,
 } from './steps/writer';
-import { openrouter } from '@openrouter/ai-sdk-provider';
+import { createOpenRouter } from '@openrouter/ai-sdk-provider';
+
+// Initialize OpenRouter provider with API key
+const openrouter = createOpenRouter({
+  apiKey: process.env.OPENROUTER_API_KEY,
+});
+
 /**
  * Multi-turn chat workflow.
  *
@@ -63,7 +69,7 @@ export async function chat(initialMessages: UIMessage[], requestReceivedAt: numb
   }
 
   const agent = new DurableAgent({
-    model: 'openrouter/claude-haiku-4-5',
+    model: openrouter('anthropic/claude-3-5-haiku-20241022'),
     system: FLIGHT_ASSISTANT_PROMPT,
     tools: flightBookingTools,
   });
