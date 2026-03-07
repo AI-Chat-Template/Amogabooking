@@ -42,7 +42,7 @@ export default function ChatInput({
         <PromptInputBody>
           <PromptInputTextarea
             ref={textareaRef}
-            value={input}
+            value={input || ""}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask me about flights, airports, or bookings..."
           />
@@ -61,7 +61,7 @@ export default function ChatInput({
               New Chat
             </Button>
           </PromptInputTools>
-          <PromptInputSubmit status={status} disabled={!input.trim()} />
+          <PromptInputSubmit status={status} disabled={!input?.trim()} />
         </PromptInputFooter>
       </PromptInput>
     </div>
