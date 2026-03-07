@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useChat } from "@ai-sdk/react";
+import { DefaultChatTransport } from "ai";
 import {
   Conversation,
   ConversationContent,
@@ -34,9 +35,10 @@ const FULL_EXAMPLE_PROMPT =
 
 export default function ChatPage() {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const [input, setInput] = useState("");
 
-  const chatHelpers = useChat({
-    api: "/api/openrouter-chat",
+  const { messages, sendMessage: chatSendMessage, status, error, stop, setMessages } = useChat({
+    transport: new DefaultChatTransport({ api: "/api/openrouter-chat" }),
     onError: (err) => console.error("Chat error:", err),
     onFinish: () => {
       requestAnimationFrame(() => {
@@ -45,17 +47,6 @@ export default function ChatPage() {
     },
   });
 
-  const {
-    messages,
-    status,
-    error,
-    input,
-    setInput,
-    append,
-    stop,
-    setMessages,
-  } = chatHelpers;
-
   // Focus the input on mount
   useEffect(() => {
     textareaRef.current?.focus();
@@ -63,12 +54,8 @@ export default function ChatPage() {
 
   // Helper to send message
   const sendMessage = (text: string) => {
-    if (typeof append === 'function') {
-      append({ role: "user", content: text });
-      setInput("");
-    } else {
-      console.error("[v0] append is not available, chat hook may have failed to initialize");
-    }
+    chatSendMessage({ text });
+    setInput("");
   };
 
   // Helper to start new chat
