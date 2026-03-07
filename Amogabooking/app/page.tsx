@@ -35,14 +35,7 @@ const FULL_EXAMPLE_PROMPT =
 export default function ChatPage() {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const {
-    messages,
-    status,
-    error,
-    append,
-    stop,
-    setMessages,
-  } = useChat({
+  const chatHelpers = useChat({
     api: "/api/openrouter-chat",
     onError: (err) => console.error("Chat error:", err),
     onFinish: () => {
@@ -52,6 +45,17 @@ export default function ChatPage() {
     },
   });
 
+  const {
+    messages,
+    status,
+    error,
+    input,
+    setInput,
+    append,
+    stop,
+    setMessages,
+  } = chatHelpers;
+
   // Focus the input on mount
   useEffect(() => {
     textareaRef.current?.focus();
@@ -59,7 +63,12 @@ export default function ChatPage() {
 
   // Helper to send message
   const sendMessage = (text: string) => {
-    append({ role: "user", content: text });
+    if (typeof append === 'function') {
+      append({ role: "user", content: text });
+      setInput("");
+    } else {
+      console.error("[v0] append is not available, chat hook may have failed to initialize");
+    }
   };
 
   // Helper to start new chat
@@ -222,6 +231,8 @@ export default function ChatPage() {
         onNewChat={endSession}
         onSendMessage={sendMessage}
         stop={stop}
+        input={input}
+        setInput={setInput}
       />
     </div>
   );

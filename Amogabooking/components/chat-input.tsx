@@ -1,5 +1,4 @@
 import type { ChatStatus } from "ai";
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   PromptInput,
@@ -17,6 +16,8 @@ export interface ChatInputProps {
   onNewChat: () => void;
   onSendMessage: (text: string) => void;
   stop: () => void;
+  input: string;
+  setInput: (value: string) => void;
 }
 
 export default function ChatInput({
@@ -25,9 +26,9 @@ export default function ChatInput({
   onNewChat,
   onSendMessage,
   stop,
+  input,
+  setInput,
 }: ChatInputProps) {
-  const [text, setText] = useState("");
-
   return (
     <div className="fixed bottom-2 w-full max-w-2xl bg-background">
       <PromptInput
@@ -36,14 +37,13 @@ export default function ChatInput({
           if (!hasText) return;
 
           onSendMessage(message.text || "");
-          setText("");
         }}
       >
         <PromptInputBody>
           <PromptInputTextarea
             ref={textareaRef}
-            value={text}
-            onChange={(e) => setText(e.target.value)}
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
             placeholder="Ask me about flights, airports, or bookings..."
           />
         </PromptInputBody>
@@ -55,13 +55,13 @@ export default function ChatInput({
               onClick={async () => {
                 await stop();
                 await onNewChat();
-                setText("");
+                setInput("");
               }}
             >
               New Chat
             </Button>
           </PromptInputTools>
-          <PromptInputSubmit status={status} disabled={!text.trim()} />
+          <PromptInputSubmit status={status} disabled={!input.trim()} />
         </PromptInputFooter>
       </PromptInput>
     </div>
